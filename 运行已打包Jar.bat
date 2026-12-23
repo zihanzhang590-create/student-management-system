@@ -1,23 +1,44 @@
 @echo off
-chcp 65001 >nul
 setlocal
-title å­¦ç”Ÿç®¡ç†ç³»ç»Ÿ - è¿è¡Œå¯æ‰§è¡Œ JARï¼ˆä½œè€…ï¼šå¼ å­æ¶µï¼‰
+title Ñ§Éú¹ÜÀíÏµÍ³ - ÔËĞĞ¿ÉÖ´ĞĞ JAR£¨×÷Õß£ºÕÅ×Óº­£©
 cd /d "%~dp0"
 
-if not exist "%~dp0dist\StudentManagementSystem-å¼ å­æ¶µ.jar" (
-    echo [æç¤º] å°šæœªæ‰¾åˆ°æ‰“åŒ…å¥½çš„ JARï¼Œæ­£åœ¨å…ˆä¸ºæ‚¨è‡ªåŠ¨æ‰“åŒ…...
+echo ================================================================
+echo    ÔËĞĞÒÑ´ò°üºÃµÄ JAR£¨Ãâ±àÒëÃë¿ª£¬×÷Õß£ºÕÅ×Óº­£©
+echo ================================================================
+
+if not exist "%~dp0dist\StudentManagementSystem-ÕÅ×Óº­.jar" (
+    echo [ÌáÊ¾] ÉĞÎ´ÕÒµ½ÒÑ´ò°ü JAR£¬ÕıÔÚ×Ô¶¯±àÒë²¢´ò°ü...
     call "%~dp0scripts\compile.bat" main
     if errorlevel 1 goto :fail
     if not exist "%~dp0dist" mkdir "%~dp0dist"
-    "%JAR_CMD%" cfe "%~dp0dist\StudentManagementSystem-å¼ å­æ¶µ.jar" com.zhangzihan.sms.StudentManagementApp -C "%~dp0build\classes" .
+    "%JAR_CMD%" cfe "%~dp0dist\StudentManagementSystem-ÕÅ×Óº­.jar" com.zhangzihan.sms.StudentManagementApp -C "%~dp0build\classes" .
     if errorlevel 1 goto :fail
 )
 
-echo [å¯åŠ¨] æ­£åœ¨å…ç¼–è¯‘è¿è¡Œ dist\StudentManagementSystem-å¼ å­æ¶µ.jar ...
-start "å­¦ç”Ÿç®¡ç†ç³»ç»Ÿ" "%JAVA_CMD%" -Xmx1g -Dfile.encoding=UTF-8 -jar "%~dp0dist\StudentManagementSystem-å¼ å­æ¶µ.jar" --data-dir "%~dp0data" %*
+set "JDK_BIN="
+if exist "%~dp0build\jdk-bin.txt" set /p "JDK_BIN=" < "%~dp0build\jdk-bin.txt"
+if not defined JDK_BIN (
+    call "%~dp0scripts\compile.bat" main
+    if errorlevel 1 goto :fail
+)
+if not exist "%JDK_BIN%javaw.exe" (
+    call "%~dp0scripts\compile.bat" main
+    if errorlevel 1 goto :fail
+    set /p "JDK_BIN=" < "%~dp0build\jdk-bin.txt"
+)
+
+echo [Æô¶¯] ÕıÔÚÆô¶¯ dist\StudentManagementSystem-ÕÅ×Óº­.jar ...
+start "Ñ§Éú¹ÜÀíÏµÍ³" "%JDK_BIN%javaw.exe" -Xmx1g -Dfile.encoding=UTF-8 -jar "%~dp0dist\StudentManagementSystem-ÕÅ×Óº­.jar" --data-dir "%~dp0data" %*
+
+echo.
+echo µÇÂ¼´°¿Ú¼´½«µ¯³ö£¨Ä¬ÈÏ admin / 123456£©¡£
+echo °´ÈÎÒâ¼ü¿É¹Ø±Õ±¾ÌáÊ¾´°¿Ú£¬²»Ó°ÏìÕıÔÚÔËĞĞµÄÑ§Éú¹ÜÀíÏµÍ³¡£
+pause
 exit /b 0
 
 :fail
-echo [é”™è¯¯] æ“ä½œå¤±è´¥ï¼Œè¯·æŸ¥çœ‹ä¸Šæ–¹è¾“å‡ºã€‚
+set "RC=%errorlevel%"
+echo [´íÎó] Æô¶¯Ê§°Ü£¬´íÎóÂë=%RC%¡£
 pause
 exit /b 1

@@ -1,26 +1,27 @@
 @echo off
-chcp 65001 >nul
 setlocal
-title å­¦ç”Ÿç®¡ç†ç³»ç»Ÿ - æ¢å¤åˆå§‹æ¼”ç¤ºæ•°æ®ï¼ˆä½œè€…ï¼šå¼ å­æ¶µï¼‰
+title Ñ§Éú¹ÜÀíÏµÍ³ - »Ö¸´³õÊ¼ÑİÊ¾Êı¾İ£¨×÷Õß£ºÕÅ×Óº­£©
 cd /d "%~dp0"
 
 echo ================================================================
-echo    æ¢å¤åˆå§‹ 48 äººæ¼”ç¤ºæ•°æ®ï¼ˆå« 2 ä¸ªåŒåâ€œææµ©ç„¶â€ã€ä½œè€…â€œå¼ å­æ¶µâ€ï¼‰
-echo    åŸæœ‰ data\students.tsv ä¼šè‡ªåŠ¨å¤‡ä»½åˆ° data\backup\ ç›®å½•
+echo    »Ö¸´³õÊ¼ 48 ÈËÑİÊ¾Êı¾İ£¨º¬Í¬Ãû¡°ÀîºÆÈ»¡±¡¢×÷Õß¡°ÕÅ×Óº­¡±£©
+echo    Ô­ÓĞ data Êı¾İ»á×Ô¶¯±¸·İµ½ data\backup\ Ä¿Â¼
 echo ================================================================
 
 call "%~dp0scripts\compile.bat" main
 if errorlevel 1 goto :fail
 
-"%JAVA_CMD%" -Dfile.encoding=UTF-8 -cp "%~dp0build\classes" com.zhangzihan.sms.StudentManagementApp --data-dir "%~dp0data" --reset-and-exit
+"%JAVA_CMD%" -Dfile.encoding=UTF-8 -Dstdout.encoding=GBK -Dstderr.encoding=GBK -cp "%~dp0build\classes" com.zhangzihan.sms.StudentManagementApp --data-dir "%~dp0data" --reset-and-exit
 if errorlevel 1 goto :fail
 
 echo.
-echo [å®Œæˆ] æ•°æ®å·²æ¢å¤ã€‚ç°åœ¨å¯ä»¥åŒå‡»â€œä¸€é”®å¯åŠ¨.batâ€å¼€å§‹å¹²å‡€çš„å½•å±æ¼”ç¤ºï¼
+echo [Íê³É] Êı¾İÒÑ»Ö¸´£¡ËùÓĞÄ¬ÈÏÃÜÂëÒÑÖØÖÃÎª 123456¡£
+echo        ÏÖÔÚ¿ÉÒÔË«»÷¡°Ò»¼üÆô¶¯.bat¡±¿ªÊ¼¸É¾»µÄÂ¼ÆÁÑİÊ¾¡£
 pause
 exit /b 0
 
 :fail
-echo [é”™è¯¯] æ¢å¤æ•°æ®å¤±è´¥ã€‚
+set "RC=%errorlevel%"
+echo [´íÎó] »Ö¸´Êı¾İÊ§°Ü£¬´íÎóÂë=%RC%¡£
 pause
 exit /b 1

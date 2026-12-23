@@ -1,36 +1,37 @@
 @echo off
-chcp 65001 >nul
 setlocal
-title å­¦ç”Ÿç®¡ç†ç³»ç»Ÿ - ä¸€é”®å¯åŠ¨ï¼ˆä½œè€…ï¼šå¼ å­æ¶µï¼‰
+title Ñ§Éú¹ÜÀíÏµÍ³ - Ò»¼üÆô¶¯£¨×÷Õß£ºÕÅ×Óº­£©
 cd /d "%~dp0"
 
 echo ================================================================
-echo    å­¦ç”Ÿç®¡ç†ç³»ç»Ÿ Student Management System
-echo    ä½œè€…ï¼šå¼ å­æ¶µ    JAVA ç¨‹åºè®¾è®¡æœŸæœ«è¯¾ç¨‹è®¾è®¡
-echo    å‚è€ƒè¯¾é¢˜ï¼šhttps://www.cnblogs.com/kawajiang/p/7062407.html
+echo    Ñ§Éú¹ÜÀíÏµÍ³ Student Management System
+echo    ×÷Õß£ºÕÅ×Óº­    JAVA ³ÌÐòÉè¼ÆÆÚÄ©¿Î³ÌÉè¼Æ
+echo    ²Î¿¼¿ÎÌâ£ºhttps://www.cnblogs.com/kawajiang/p/7062407.html
 echo ================================================================
 
 call "%~dp0scripts\compile.bat" main
 if errorlevel 1 goto :fail
 
 echo.
-echo [å¯åŠ¨] æ­£åœ¨æ‰“å¼€ç™»å½•ç•Œé¢...
-echo        é»˜è®¤ç®¡ç†å‘˜è´¦å·ï¼šadmin    å¯†ç ï¼š123456ï¼ˆå·²è‡ªåŠ¨å¡«å…¥ï¼Œå¯ç›´æŽ¥ç‚¹ç™»å½•ï¼‰
-echo        ä¹Ÿå¯ç‚¹å‡»ç™»å½•é¡µâ€œä¸€é”®å¡«å…¥å­¦ç”Ÿç«¯æ¼”ç¤ºè´¦å·â€ä»¥å­¦ç”Ÿèº«ä»½ç™»å½•ã€‚
-echo        æç¤ºï¼šå¦‚éœ€å¯åŠ¨å‰æ¢å¤åˆå§‹48äººæ¼”ç¤ºæ•°æ®ï¼Œå¯æ‰§è¡Œï¼šä¸€é”®å¯åŠ¨.bat --reset-demo
+echo [Æô¶¯] ÕýÔÚ´ò¿ªµÇÂ¼½çÃæ...£¨Ê×´Î±àÒëºóÆô¶¯Ô¼Ðè¼¸Ãë£¬ÇëÉÔºò£©
+echo        ¹ÜÀíÔ±ÕËºÅ£ºadmin    ÃÜÂë£º123456£¨µÇÂ¼¿òÒÑÔ¤Ìî£¬Ö±½ÓµãµÇÂ¼£©
+echo        Ò²¿ÉµãµÇÂ¼Ò³°´Å¥Ò»¼üÌîÈëÑ§Éú¶ËÑÝÊ¾ÕËºÅ¡£
+echo        ÌáÊ¾£ºÈçÐè»Ö¸´³õÊ¼ 48 ÈËÑÝÊ¾Êý¾Ý£¬Ë«»÷¡°»Ö¸´³õÊ¼ÑÝÊ¾Êý¾Ý.bat¡±¡£
+echo        ÌáÊ¾£ºÏµÍ³ÔËÐÐÆÚ¼äÇëÎð¹Ø±Õ±¾ºÚÉ«´°¿Ú£»¹Ø±ÕÈí¼þºó´°¿Ú²Å»áÍË³ö¡£
 echo.
 
-"%JAVA_CMD%" -Xmx1g -Dfile.encoding=UTF-8 -cp "%~dp0build\classes" com.zhangzihan.sms.StudentManagementApp --data-dir "%~dp0data" %*
+"%JAVA_CMD%" -Xmx1g -Dfile.encoding=UTF-8 -Dstdout.encoding=GBK -Dstderr.encoding=GBK -Dsun.stdout.encoding=GBK -Dsun.stderr.encoding=GBK -cp "%~dp0build\classes" com.zhangzihan.sms.StudentManagementApp --data-dir "%~dp0data" %*
 set "RC=%errorlevel%"
 if not "%RC%"=="0" goto :fail
 
 echo.
-echo [ç»“æŸ] å­¦ç”Ÿç®¡ç†ç³»ç»Ÿå·²æ­£å¸¸é€€å‡ºï¼Œ3 ç§’åŽè‡ªåŠ¨å…³é—­æœ¬çª—å£...
-ping -n 4 127.0.0.1 >nul 2>&1
+echo [½áÊø] Ñ§Éú¹ÜÀíÏµÍ³ÒÑÕý³£ÍË³ö¡£°´ÈÎÒâ¼ü¹Ø±Õ±¾´°¿Ú...
+pause >nul
 exit /b 0
 
 :fail
+set "RC=%errorlevel%"
 echo.
-echo [æç¤º] ç¨‹åºå¼‚å¸¸é€€å‡ºæˆ–æœªæ­£å¸¸å¯åŠ¨ï¼Œé”™è¯¯ç =%errorlevel%ã€‚
+echo [ÌáÊ¾] Æô¶¯Î´³É¹¦Íê³É£¬´íÎóÂë=%RC%¡£ÉÏ·½ÈçÓÐºìÉ«»òÒì³£ÐÅÏ¢¿ÉÅÄÕÕ·´À¡¡£
 pause
 exit /b 1

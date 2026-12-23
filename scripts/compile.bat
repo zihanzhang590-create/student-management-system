@@ -1,8 +1,9 @@
 @echo off
 rem ==========================================================================
-rem  å…¬å…±ç¼–è¯‘è„šæœ¬ï¼ˆè‡ªåŠ¨å®šä½å®Œæ•´ JDKï¼Œé¿å¼€ Oracle javapath ä»…æœ‰ java çš„å‘ï¼‰
-rem  ç”¨æ³•: call scripts\compile.bat [main|test]
-rem  æˆåŠŸåŽå‘è°ƒç”¨æ–¹å¯¼å‡º JAVA_CMD / JAVAC_CMD / JAR_CMD
+rem  Common compile script (locates full JDK with javac.exe and jar.exe)
+rem  Usage: call scripts\compile.bat [main|test]
+rem  Exports JAVA_CMD / JAVAW_CMD / JAVAC_CMD / JAR_CMD on success
+rem  NOTE: Saved as GBK (CP936). Do NOT add chcp 65001 here.
 rem ==========================================================================
 setlocal EnableExtensions
 
@@ -11,17 +12,14 @@ if "%MODE%"=="" set "MODE=main"
 for %%I in ("%~dp0..") do set "ROOT=%%~fI"
 
 set "JAVAC_CMD="
-rem 1. ä¼˜å…ˆ JAVA_HOMEï¼ˆåŒæ—¶æ ¡éªŒ javac ä¸Ž jar éƒ½åœ¨ï¼‰
 if defined JAVA_HOME if exist "%JAVA_HOME%\bin\javac.exe" if exist "%JAVA_HOME%\bin\jar.exe" set "JAVAC_CMD=%JAVA_HOME%\bin\javac.exe"
 
-rem 2. éåŽ† where javac.exe çš„ç»“æžœï¼Œè·³è¿‡æ²¡æœ‰ jar.exe çš„ Oracle javapath è½¬å‘ç›®å½•
 if not defined JAVAC_CMD (
     for /f "delims=" %%J in ('where javac.exe 2^>nul') do (
         if not defined JAVAC_CMD if exist "%%~dpJjar.exe" set "JAVAC_CMD=%%J"
     )
 )
 
-rem 3. æ³¨å†Œè¡¨ HKLM\SOFTWARE\JavaSoft\JDK çš„ JavaHome
 if not defined JAVAC_CMD (
     for /f "tokens=2,*" %%A in ('reg query "HKLM\SOFTWARE\JavaSoft\JDK" /v JavaHome 2^>nul ^| findstr /i "JavaHome"') do (
         if not defined JAVAC_CMD if exist "%%B\bin\javac.exe" if exist "%%B\bin\jar.exe" set "JAVAC_CMD=%%B\bin\javac.exe"
@@ -33,7 +31,6 @@ if not defined JAVAC_CMD (
     )
 )
 
-rem 4. å¸¸è§å®‰è£…ç›®å½•å…œåº•ï¼ˆå« C:\Program Files\Java\latestï¼‰
 if not defined JAVAC_CMD (
     for /d %%D in ("C:\Program Files\Java\jdk*" "C:\Program Files\Eclipse Adoptium\jdk*" "C:\Program Files\Microsoft\jdk*" "C:\Program Files\Zulu\zulu*" "C:\Program Files\Amazon Corretto\jdk*" "D:\Program Files\Java\jdk*" "D:\Java\jdk*") do (
         if not defined JAVAC_CMD if exist "%%D\bin\javac.exe" if exist "%%D\bin\jar.exe" set "JAVAC_CMD=%%D\bin\javac.exe"
@@ -46,21 +43,24 @@ if not defined JAVAC_CMD (
 )
 
 if not defined JAVAC_CMD (
-    echo [é”™è¯¯] æœªæ‰¾åˆ°å®Œæ•´ JDKï¼ˆéœ€è¦åŒæ—¶åŒ…å« javac.exe ä¸Ž jar.exeï¼‰ï¼
-    echo        è¯·å®‰è£… JDK 8 æˆ–æ›´é«˜ç‰ˆæœ¬ï¼ˆæŽ¨è JDK 17 / 21ï¼‰ï¼Œå¹¶è®¾ç½® JAVA_HOME æŒ‡å‘ JDK å®‰è£…ç›®å½•ã€‚
-    echo        æ³¨æ„ï¼šä»…å®‰è£… JRE æˆ– PATH ä¸­ä»…æœ‰ Oracle javapath å¿«æ·æ–¹å¼ä¸è¶³ä»¥æ‰§è¡Œ jar æ‰“åŒ…ã€‚
+    echo [´íÎó] Î´ÕÒµ½ÍêÕû JDK£¨ÐèÒªÍ¬Ê±°üº¬ javac.exe Óë jar.exe£©£¡
+    echo        ÇëÈ·ÈÏÒÑ°²×° JDK 8 »òÒÔÉÏ°æ±¾£¨ÍÆ¼ö JDK 17/21£©£¬²¢ÕýÈ·ÅäÖÃ JAVA_HOME¡£
+    echo        ½ö°²×° JRE »òÖ»ÓÐ Oracle javapath ¿ì½Ý·½Ê½ÎÞ·¨Ö´ÐÐ jar ´ò°ü¡£
     exit /b 10
 )
 
 for %%I in ("%JAVAC_CMD%") do set "JDK_BIN=%%~dpI"
 set "JAVAC_CMD=%JDK_BIN%javac.exe"
 set "JAVA_CMD=%JDK_BIN%java.exe"
+set "JAVAW_CMD=%JDK_BIN%javaw.exe"
 set "JAR_CMD=%JDK_BIN%jar.exe"
+if not exist "%ROOT%\build" mkdir "%ROOT%\build"
+>"%ROOT%\build\jdk-bin.txt" echo %JDK_BIN%
 
 echo ------------------------------------------------------------
-echo  ä½œè€…ï¼šå¼ å­æ¶µ ^| JAVA ç¨‹åºè®¾è®¡æœŸæœ«è¯¾ç¨‹è®¾è®¡ - å­¦ç”Ÿç®¡ç†ç³»ç»Ÿ
-echo  æ­£åœ¨ä½¿ç”¨ JDK ç¼–è¯‘æºç ï¼ˆä¿è¯æ¯æ¬¡è¿è¡Œéƒ½æ˜¯æœ€æ–°ä»£ç ï¼‰...
-echo  JDK ç›®å½•  : %JDK_BIN%
+echo  ×÷Õß£ºÕÅ×Óº­ ^| JAVA ³ÌÐòÉè¼ÆÆÚÄ©¿Î³ÌÉè¼Æ - Ñ§Éú¹ÜÀíÏµÍ³
+echo  ÕýÔÚ¼ì²é²¢±àÒë×îÐÂÔ´Âë...
+echo  JDK Ä¿Â¼  : %JDK_BIN%
 "%JAVAC_CMD%" -version
 echo ------------------------------------------------------------
 
@@ -73,22 +73,23 @@ if not exist "%ROOT%\build\test-classes" mkdir "%ROOT%\build\test-classes"
 
 "%JAVAC_CMD%" %RELFLAGS% -encoding UTF-8 -d "%ROOT%\build\classes" -sourcepath "%ROOT%\src\main\java" "%ROOT%\src\main\java\com\zhangzihan\sms\StudentManagementApp.java"
 if errorlevel 1 (
-    echo [é”™è¯¯] ä¸»ç¨‹åºç¼–è¯‘å¤±è´¥ï¼Œè¯·æŸ¥çœ‹ä¸Šæ–¹ javac æŠ¥é”™ä¿¡æ¯ã€‚
+    echo [´íÎó] Ö÷³ÌÐò±àÒëÊ§°Ü£¬Çë²é¿´ÉÏ·½ javac ±¨´íÐÅÏ¢¡£
     exit /b 20
 )
-echo [æˆåŠŸ] ä¸»ç¨‹åºç¼–è¯‘å®Œæˆ -^> %ROOT%\build\classes
+echo [³É¹¦] Ö÷³ÌÐò±àÒëÍê³É -^> %ROOT%\build\classes
 
 if /i "%MODE%"=="test" (
     "%JAVAC_CMD%" %RELFLAGS% -encoding UTF-8 -cp "%ROOT%\build\classes" -sourcepath "%ROOT%\src\test\java" -d "%ROOT%\build\test-classes" "%ROOT%\src\test\java\com\zhangzihan\sms\test\SelfTestMain.java"
     if errorlevel 1 (
-        echo [é”™è¯¯] è‡ªæ£€ç¨‹åºç¼–è¯‘å¤±è´¥ã€‚
+        echo [´íÎó] ×Ô¼ì³ÌÐò±àÒëÊ§°Ü¡£
         exit /b 21
     )
-    echo [æˆåŠŸ] è‡ªæ£€ç¨‹åºç¼–è¯‘å®Œæˆ -^> %ROOT%\build\test-classes
+    echo [³É¹¦] ×Ô¼ì³ÌÐò±àÒëÍê³É -^> %ROOT%\build\test-classes
 )
 
 endlocal & (
     set "JAVA_CMD=%JAVA_CMD%"
+    set "JAVAW_CMD=%JAVAW_CMD%"
     set "JAVAC_CMD=%JAVAC_CMD%"
     set "JAR_CMD=%JAR_CMD%"
 )

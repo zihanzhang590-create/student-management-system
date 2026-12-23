@@ -217,7 +217,7 @@ StudentManagementSystem/
 1. **双击 `.bat` 提示“未找到 JDK”怎么办？**
    你电脑可能只装了 JRE，或者装了多个 JDK 但 `JAVA_HOME` 指错。请安装 JDK 8+（推荐 JDK 21），并在系统环境变量中新建 `JAVA_HOME = C:\\Program Files\Java\jdk-xxx`（填你自己的 JDK 实际安装目录），重新双击脚本即可。
 2. **中文乱码怎么办？**
-   一键脚本已经自动执行 `chcp 65001` 并给 `javac` / `java` 传了 `-encoding UTF-8` / `-Dfile.encoding=UTF-8`。如果是自己在 IDEA 里运行，请把 `Settings -> Editor -> File Encodings` 全部改为 `UTF-8`。
+   一键脚本已将 `.bat` 文件统一保存为 **GBK 编码 + CRLF 换行**（Windows 中文系统原生 cmd 默认代码页 936，无需 `chcp 65001`），同时给 `javac` / `java` 传 `-encoding UTF-8` 与 `-Dfile.encoding=UTF-8`，并为控制台输出单独指定 `-Dstdout.encoding=GBK`，确保源码 UTF-8 与窗口显示中文都不乱码。如果是自己在 IDEA 里运行，请把 `Settings -> Editor -> File Encodings` 全部改为 `UTF-8`。
 3. **录屏前误删了演示学生或想回到最干净的 48 人数据？**
    双击 `恢复初始演示数据.bat`（或在程序内“10万正态测试”页点击橙色按钮 `恢复演示数据（48人）`）即可，旧数据会自动备份到 `data/backup/`。
 4. **10 万人导出 Excel 打不开？**
@@ -228,3 +228,18 @@ StudentManagementSystem/
 ## 📄 开源协议与版权
 
 本项目基于 **MIT License** 开源（见 [LICENSE](LICENSE)），作者为 **张子涵**。欢迎 Star、Fork 和用于课程学习交流；若二次发布请保留作者署名与参考博客出处（[kawajiang](https://www.cnblogs.com/kawajiang/p/7062407.html)）。
+
+
+---
+
+## 十、录屏工具推荐（Windows 11 原生自带，无需安装）
+
+### 首选：系统自带「截图工具」屏幕录制（`Win + Shift + R`）
+1. 双击 `一键启动.bat` 把控制台和学生管理系统登录窗口都开好，并排摆好（或用窗口平铺）。
+2. 按 **`Win + Shift + R`**（或开始菜单搜「截图工具」→ 点顶部切换为「录制」图标）。
+3. 鼠标框选包含 **命令行窗口 + 学生管理系统 GUI 窗口** 的矩形区域，点击工具栏上的 **麦克风图标** 开启语音讲解（需要的话也打开系统声音）。
+4. 点「开始录制」，按 [docs/录屏演示全流程脚本.md](docs/录屏演示全流程脚本.md) 演示操作。
+5. 结束时点红色「停止」按钮，预览确认后点右上角「保存」，得到一个 MP4 文件，保存到桌面即可插入期末报告或提交。
+
+### 备选：Xbox Game Bar（`Win + G` / `Win + Alt + R`）
+按 `Win + Alt + R` 可直接开始/停止录制当前聚焦的单个应用窗口，录像自动保存在 `C:\Users\<用户名>\Videos\Captures`。适合只录系统 GUI 窗口，不适合同时录外部 cmd 窗口。

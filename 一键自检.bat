@@ -1,33 +1,32 @@
 @echo off
-chcp 65001 >nul
 setlocal
-title å­¦ç”Ÿç®¡ç†ç³»ç»Ÿ - ä¸€é”®å…¨é‡è‡ªæ£€ï¼ˆä½œè€…ï¼šå¼ å­æ¶µï¼‰
+title Ñ§Éú¹ÜÀíÏµÍ³ - Ò»¼üÈ«Á¿×Ô¼ì£¨×÷Õß£ºÕÅ×Óº­£©
 cd /d "%~dp0"
 
 echo ================================================================
-echo    å­¦ç”Ÿç®¡ç†ç³»ç»Ÿ - 25 é¡¹è‡ªåŠ¨åŒ–è‡ªæ£€ + 10 ä¸‡æ•°æ®å‹åŠ›æµ‹è¯•
-echo    ä½œè€…ï¼šå¼ å­æ¶µ
-echo    è‡ªæ£€åœ¨ç‹¬ç«‹ç›®å½• build\self-test-work ä¸­è¿è¡Œï¼Œä¸å½±å“æ­£å¼ data æ•°æ®
+echo    Ñ§Éú¹ÜÀíÏµÍ³ - 25 Ïî×Ô¶¯»¯×Ô¼ì + 10 ÍòÊı¾İÑ¹Á¦²âÊÔ
+echo    ×÷Õß£ºÕÅ×Óº­
+echo    ×Ô¼ìÔÚ¶ÀÁ¢Ä¿Â¼ build\self-test-work ÖĞÔËĞĞ£¬²»Ó°ÏìÕıÊ½ data Êı¾İ
 echo ================================================================
 
 call "%~dp0scripts\compile.bat" test
 if errorlevel 1 goto :fail
 
 echo.
-echo [è¿è¡Œè‡ªæ£€] é¢„è®¡è€—æ—¶ 10~30 ç§’ï¼Œè¯·ç¨å€™...
+echo [ÔËĞĞ×Ô¼ì] Ô¤¼ÆºÄÊ± 15~30 Ãë£¬ÇëÉÔºò...
 echo.
 if not exist "%~dp0build\self-test-work" mkdir "%~dp0build\self-test-work"
 
-"%JAVA_CMD%" -Xmx2g -Dfile.encoding=UTF-8 -Dapp.output.dir="%~dp0build\self-test-work\output" -cp "%~dp0build\classes;%~dp0build\test-classes" com.zhangzihan.sms.test.SelfTestMain "%~dp0build\self-test-work"
+"%JAVA_CMD%" -Xmx2g -Dfile.encoding=UTF-8 -Dstdout.encoding=GBK -Dstderr.encoding=GBK -Dapp.output.dir="%~dp0build\self-test-work\output" -cp "%~dp0build\classes;%~dp0build\test-classes" com.zhangzihan.sms.test.SelfTestMain "%~dp0build\self-test-work"
 if errorlevel 1 goto :fail
 
 echo.
 echo ================================================================
-echo    æ­å–œï¼25 é¡¹è‡ªæ£€å…¨éƒ¨é€šè¿‡ï¼
-echo    è‡ªæ£€æŠ¥å‘Šï¼šbuild\self-test-work\self-test-report.txt
-echo    ç•Œé¢æˆªå›¾ï¼šbuild\self-test-work\screenshots\  ï¼ˆå…± 10 å¼ ç¦»å±æ¸²æŸ“å›¾ï¼‰
+echo    ¹§Ï²£¡25 Ïî×Ô¼ìÈ«²¿Í¨¹ı£¡
+echo    ×Ô¼ì±¨¸æ£ºbuild\self-test-work\self-test-report.txt
+echo    ½çÃæ½ØÍ¼£ºbuild\self-test-work\screenshots\
 echo ================================================================
-echo æ­£åœ¨ä¸ºæ‚¨æ‰“å¼€è‡ªæ£€æŠ¥å‘Šä¸æˆªå›¾ç›®å½•...
+echo ÕıÔÚÎªÄú´ò¿ª×Ô¼ì±¨¸æÓë½ØÍ¼Ä¿Â¼...
 start "" notepad.exe "%~dp0build\self-test-work\self-test-report.txt"
 start "" explorer.exe "%~dp0build\self-test-work\screenshots"
 pause
@@ -35,6 +34,6 @@ exit /b 0
 
 :fail
 echo.
-echo [å¤±è´¥] è‡ªæ£€æœªå…¨éƒ¨é€šè¿‡æˆ–ç¼–è¯‘å¤±è´¥ï¼Œè¯·æŸ¥çœ‹ä¸Šæ–¹è¾“å‡ºè¯¦æƒ…ã€‚
+echo [Ê§°Ü] ×Ô¼ìÎ´È«²¿Í¨¹ı»ò±àÒëÊ§°Ü£¬Çë²é¿´ÉÏ·½Êä³öÏêÇé¡£
 pause
 exit /b 1
