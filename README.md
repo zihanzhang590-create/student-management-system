@@ -6,6 +6,9 @@
 
 ![Java](https://img.shields.io/badge/Java-8%2B-orange) ![Swing](https://img.shields.io/badge/GUI-Java%20Swing-blue) ![Tests](https://img.shields.io/badge/自动化自检-25%2F25%20PASS-brightgreen) ![License](https://img.shields.io/badge/License-MIT-green)
 
+
+> 🚀 **[点此进入 Releases 下载打包好的完整作品包 / 可执行 JAR / Word 课程设计报告](https://github.com/zihanzhang590-create/student-management-system/releases/tag/v1.0.0)**（免编译解压即用）
+
 ---
 
 ## ✨ 项目亮点
