@@ -851,6 +851,71 @@ public class SelfTestMain {
             });
             if (errorRef.get() != null) throw new AssertionError("EDT 内对话框/学生端测试异常", errorRef.get());
         });
+
+        test("UI-冒烟", "26. 按钮字体与底色对比度自检（扁平自绘外观 + WCAG 对比度 >= 4.5）", () -> {
+            final AtomicReference<Throwable> errorRef = new AtomicReference<>();
+            SwingUtilities.invokeAndWait(() -> {
+                try {
+                    final java.util.List<javax.swing.JButton> buttons = new ArrayList<>();
+                    LoginFrame login = new LoginFrame(auth, ss, u -> {});
+                    MainFrame frame = new MainFrame(admin, auth, ss, sdao, () -> {});
+                    frame.debugSwitchTab("students");
+                    collectButtons(login, buttons);
+                    collectButtons(frame, buttons);
+                    check(!buttons.isEmpty(), "成功收集到界面按钮");
+
+                    for (javax.swing.JButton b : buttons) {
+                        check(b.getUI() instanceof com.zhangzihan.sms.ui.FlatButtonUI,
+                                "按钮[" + b.getText() + "]使用 FlatButtonUI 自绘背景，不受系统浅灰按钮覆盖");
+                        check(com.zhangzihan.sms.ui.FlatButtonUI.contrastRatio(b.getBackground(), b.getForeground()) >= 4.5,
+                                "按钮[" + b.getText() + "]常态背景与文字对比度 >= 4.5");
+                    }
+                    login.dispose();
+                    frame.dispose();
+
+                    // 单独绘制一排按钮样张（含悬停/按下态），验证文字锐利清晰
+                    JPanel panel = new JPanel(new FlowLayout(FlowLayout.LEFT, 14, 14));
+                    panel.setBackground(Color.WHITE);
+                    String[] states = {"常态", "悬停", "按下"};
+                    for (int s = 0; s < 3; s++) {
+                        JPanel row = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 6));
+                        row.setBackground(new Color(248, 250, 252));
+                        row.setBorder(javax.swing.BorderFactory.createTitledBorder(states[s] + "状态"));
+                        javax.swing.JButton[] samples = {
+                                UiTheme.primaryButton("查询 / 搜索"),
+                                UiTheme.successButton("＋ 添加学生"),
+                                UiTheme.warningButton("分科录入成绩"),
+                                UiTheme.dangerButton("删除选中"),
+                                UiTheme.lightButton("导出当前筛选 Excel"),
+                                UiTheme.coloredButton("成绩图表", new Color(124, 58, 237), Color.WHITE)
+                        };
+                        for (javax.swing.JButton b : samples) {
+                            b.getModel().setRollover(s == 1);
+                            b.getModel().setPressed(s == 2);
+                            b.getModel().setArmed(s == 2);
+                            row.add(b);
+                        }
+                        panel.add(row);
+                    }
+                    BufferedImage img = paintOffscreen(panel, 1100, 260);
+                    savePng(img, workDir.resolve("screenshots/07-buttons-contrast.png"));
+                    check(nonWhiteRatio(img) > 0.1, "按钮样张成功绘制");
+                } catch (Throwable t) {
+                    errorRef.set(t);
+                }
+            });
+            if (errorRef.get() != null) throw new AssertionError("按钮对比度测试异常", errorRef.get());
+        });
+    }
+
+    private static void collectButtons(Component root, java.util.List<javax.swing.JButton> out) {
+        if (root instanceof javax.swing.JButton) {
+            javax.swing.JButton b = (javax.swing.JButton) root;
+            if (b.getText() != null && !b.getText().isEmpty()) out.add(b);
+        }
+        if (root instanceof Container) {
+            for (Component c : ((Container) root).getComponents()) collectButtons(c, out);
+        }
     }
 
     static BufferedImage paintOffscreen(Component comp, int width, int height) {

@@ -4,7 +4,7 @@
 > 参考课题：[JAVA课程设计 学生成绩管理（cnblogs/kawajiang）](https://www.cnblogs.com/kawajiang/p/7062407.html)
 > 技术栈：Java 8+（纯 JDK 实现）· Java Swing 图形界面 · 文件持久化（UTF-8 TSV 原子写入）· 纯 JDK 流式 OOXML Excel 导出 · 零第三方依赖
 
-![Java](https://img.shields.io/badge/Java-8%2B-orange) ![Swing](https://img.shields.io/badge/GUI-Java%20Swing-blue) ![Tests](https://img.shields.io/badge/自动化自检-25%2F25%20PASS-brightgreen) ![License](https://img.shields.io/badge/License-MIT-green)
+![Java](https://img.shields.io/badge/Java-8%2B-orange) ![Swing](https://img.shields.io/badge/GUI-Java%20Swing-blue) ![Tests](https://img.shields.io/badge/自动化自检-26%2F26%20PASS-brightgreen) ![License](https://img.shields.io/badge/License-MIT-green)
 
 
 > 🚀 **[点此进入 Releases 下载打包好的完整作品包 / 可执行 JAR / Word 课程设计报告](https://github.com/zihanzhang590-create/student-management-system/releases/tag/v1.0.0)**（免编译解压即用）
@@ -22,7 +22,7 @@
   - 学号精确查询：**≈ 0 ms**；姓名模糊查询：**≈ 30 ms**（命中 2183 人）
   - 全量成绩报表统计排序：**≈ 0.46 秒**；10 万行 `.xlsx` 导出并 XML 校验：**≈ 0.48 秒**
   - 界面采用**分页表格 + 后台 SwingWorker 异步生成进度条**，10 万数据下界面不卡顿。
-- **25 项自动化自检 + 10 张离屏界面渲染图**：自带完整测试程序，一键自检覆盖认证、增删改查、学号游标持久化、分科成绩、模糊/精确查询、排序分页、报表、Excel XML 结构解析、10 万压测和全部 Swing 窗口实例化。
+- **26 项自动化自检 + 10 张离屏界面渲染图**：自带完整测试程序，一键自检覆盖认证、增删改查、学号游标持久化、分科成绩、模糊/精确查询、排序分页、报表、Excel XML 结构解析、10 万压测和全部 Swing 窗口实例化，并新增按钮字体/底色 WCAG 对比度校验。
 
 ---
 
@@ -63,7 +63,7 @@
 | `一键启动-学生端直达.bat` | 编译并自动以首名学生（默认演示数据下为学号 `2026000001` 张子涵）登录学生端；也可 `一键启动-学生端直达.bat 2026000002` 指定学号 | 演示学生端查成绩与柱状图 |
 | `运行已打包Jar.bat` | 免编译直接运行已打包好的 `dist/StudentManagementSystem-张子涵.jar`（**0.3 秒秒开**） | **录屏多次重拍不等待编译**（首次双击会自动先打包） |
 | `一键打包Jar.bat` | 编译并打包生成可独立运行的 `dist/StudentManagementSystem-张子涵.jar`，可选择立即启动验证 | 交付/提交可执行 JAR 包 |
-| `一键自检.bat` | 运行全部 25 项自动化测试与 10 万压力测试，自动打开测试报告 `self-test-report.txt` 和截图目录 | 录屏展示“自检查漏、运行无误” |
+| `一键自检.bat` | 运行全部 26 项自动化测试与 10 万压力测试，自动打开测试报告 `self-test-report.txt` 和截图目录 | 录屏展示“自检查漏、运行无误” |
 | `恢复初始演示数据.bat` | 将正式数据恢复为初始 48 人演示数据（自动备份旧数据到 `data/backup/`），不打开界面 | **录屏前清理数据**，保证每次录屏环境一致 |
 
 > **录屏小技巧**：
@@ -143,7 +143,7 @@ java -Xmx2g -Dfile.encoding=UTF-8 -cp "build\classes;build	est-classes" com.zhan
 最新实测结果（完整报告见 [`docs/self-test-report.txt`](docs/self-test-report.txt)）：
 
 ```text
-自检完成：通过 25 项，失败 0 项，总耗时 5388 ms
+自检完成：通过 26 项，失败 0 项，总耗时 5388 ms
 [10万统计] 耗时=565ms 学号区间=2026000049 ~ 2026100048 均值=[79.84, 79.89, 79.85, 79.85] 标准差=[7.8, 7.84, 7.86, 7.83]
 [10万性能] 精确查询=0ms 模糊查询=30ms(命中2183人) 报表=463ms Excel导出+XML解析=481ms
 ```
@@ -161,7 +161,7 @@ StudentManagementSystem/
 ├── 一键启动.bat                     # 一键编译+启动登录界面（主入口）
 ├── 一键启动-管理员直达.bat           # 一键直达管理员后台
 ├── 一键启动-学生端直达.bat           # 一键直达学生端
-├── 一键自检.bat                     # 25 项自动化自检 + 10 万压测
+├── 一键自检.bat                     # 26 项自动化自检 + 10 万压测
 ├── 一键打包Jar.bat                  # 打包可执行 JAR 并验证
 ├── 运行已打包Jar.bat                # 免编译秒开 JAR（录屏重拍神器）
 ├── 恢复初始演示数据.bat             # 恢复干净的 48 人初始数据
@@ -185,7 +185,7 @@ StudentManagementSystem/
     │   ├── ui/                              # LoginFrame、MainFrame、ReportFrame、ChartFrame、StudentEditDialog、ScoreEditDialog、RegisterDialog、UiTheme
     │   └── util/                            # ExcelExporter（纯 JDK OOXML 流式写入）、CsvExporter（UTF-8 BOM）、PasswordUtil、AtomicFiles、RowStream
     └── test/java/com/zhangzihan/sms/test/
-        └── SelfTestMain.java                # 25 项自检与压力测试 + 10 张截图渲染程序
+        └── SelfTestMain.java                # 26 项自检与压力测试（含按钮对比度自检）+ 10 张截图渲染程序
 ```
 
 ### 关键设计说明

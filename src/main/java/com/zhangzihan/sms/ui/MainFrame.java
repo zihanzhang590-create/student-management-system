@@ -177,12 +177,9 @@ public class MainFrame extends JFrame {
 
     private JButton navButton(String text, final String key) {
         JButton b = new JButton("    " + text);
+        FlatButtonUI.applyTo(b, UiTheme.NAVY, new Color(241, 245, 249));
         b.setFont(UiTheme.font(Font.BOLD, 14));
         b.setHorizontalAlignment(SwingConstants.LEFT);
-        b.setForeground(new Color(226, 232, 240));
-        b.setBackground(UiTheme.NAVY);
-        b.setOpaque(true);
-        b.setFocusPainted(false);
         b.setBorder(UiTheme.padding(12, 14, 12, 12));
         b.setMaximumSize(new Dimension(Integer.MAX_VALUE, 46));
         b.setAlignmentX(Component.LEFT_ALIGNMENT);
@@ -368,10 +365,10 @@ public class MainFrame extends JFrame {
         JButton addBtn = UiTheme.successButton("＋ 添加学生");
         JButton editBtn = UiTheme.primaryButton("修改信息");
         JButton scoreBtn = UiTheme.warningButton("分科录入成绩");
-        JButton queryIdBtn = UiTheme.coloredButton("学号查成绩", new Color(13, 148, 136), Color.WHITE);
+        JButton queryIdBtn = UiTheme.coloredButton("学号查成绩", new Color(15, 118, 110), Color.WHITE);
         JButton delBtn = UiTheme.dangerButton("删除选中");
         JButton chartBtn = UiTheme.coloredButton("单人成绩柱状图", new Color(124, 58, 237), Color.WHITE);
-        JButton compareBtn = UiTheme.coloredButton("多人对比图", new Color(2, 132, 199), Color.WHITE);
+        JButton compareBtn = UiTheme.coloredButton("多人对比图", new Color(3, 105, 161), Color.WHITE);
         JButton exportBtn = UiTheme.lightButton("导出当前筛选 Excel");
         actionRow.add(addBtn);
         actionRow.add(editBtn);
@@ -707,7 +704,7 @@ public class MainFrame extends JFrame {
         JPanel row2 = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 0));
         row2.setOpaque(false);
         JButton distBtn = UiTheme.coloredButton("成绩分布直方图", new Color(124, 58, 237), Color.WHITE);
-        JButton avgChartBtn = UiTheme.coloredButton("各科班级平均分柱状图", new Color(2, 132, 199), Color.WHITE);
+        JButton avgChartBtn = UiTheme.coloredButton("各科班级平均分柱状图", new Color(3, 105, 161), Color.WHITE);
         row2.add(distBtn);
         row2.add(avgChartBtn);
 

@@ -170,11 +170,10 @@ public class LoginFrame extends JFrame {
         d1.setFont(UiTheme.font(Font.BOLD, 12));
         d1.setForeground(UiTheme.PRIMARY_DARK);
         d1.setAlignmentX(Component.LEFT_ALIGNMENT);
-        JButton fillStudentBtn = new JButton("一键填入学生端演示账号（学号 + 123456）");
-        fillStudentBtn.setFont(UiTheme.font(Font.PLAIN, 12));
-        fillStudentBtn.setBorderPainted(false);
-        fillStudentBtn.setContentAreaFilled(false);
+        JButton fillStudentBtn = UiTheme.lightButton("一键填入学生端演示账号（学号 + 123456）");
+        fillStudentBtn.setFont(UiTheme.font(Font.BOLD, 12));
         fillStudentBtn.setForeground(UiTheme.PRIMARY);
+        fillStudentBtn.setBorder(UiTheme.padding(6, 10, 6, 10));
         fillStudentBtn.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
         fillStudentBtn.setAlignmentX(Component.LEFT_ALIGNMENT);
         fillStudentBtn.addActionListener(e -> fillStudentDemoAccount());

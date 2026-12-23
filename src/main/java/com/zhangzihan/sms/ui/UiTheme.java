@@ -59,6 +59,10 @@ public final class UiTheme {
         UIManager.put("Table.selectionForeground", TEXT_MAIN);
         UIManager.put("OptionPane.messageFont", font(Font.PLAIN, 14));
         UIManager.put("OptionPane.buttonFont", font(Font.PLAIN, 13));
+        // 兜底：弹窗等原生默认 JButton 使用深字浅底，避免浅色文字
+        UIManager.put("Button.foreground", TEXT_MAIN);
+        UIManager.put("Button.background", new Color(243, 244, 246));
+        UIManager.put("Button.select", new Color(219, 234, 254));
     }
 
     public static JButton primaryButton(String text) {
@@ -66,7 +70,8 @@ public final class UiTheme {
     }
 
     public static JButton successButton(String text) {
-        return coloredButton(text, SUCCESS, Color.WHITE);
+        // 按钮专用深绿底（#15803D），白字 WCAG 对比度 5.02，比图表浅绿更清晰
+        return coloredButton(text, new Color(21, 128, 61), Color.WHITE);
     }
 
     public static JButton dangerButton(String text) {
@@ -74,17 +79,14 @@ public final class UiTheme {
     }
 
     public static JButton warningButton(String text) {
-        return coloredButton(text, WARNING, Color.WHITE);
+        // 按钮专用深琥珀底（#B45309），白字 WCAG 对比度 5.02
+        return coloredButton(text, new Color(180, 83, 9), Color.WHITE);
     }
 
     public static JButton coloredButton(String text, Color bg, Color fg) {
         JButton b = new JButton(text);
+        FlatButtonUI.applyTo(b, bg, fg);
         b.setFont(font(Font.BOLD, 13));
-        b.setBackground(bg);
-        b.setForeground(fg);
-        b.setOpaque(true);
-        b.setContentAreaFilled(true);
-        b.setFocusPainted(false);
         b.setBorder(new EmptyBorder(8, 16, 8, 16));
         b.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
         return b;
@@ -92,14 +94,9 @@ public final class UiTheme {
 
     public static JButton lightButton(String text) {
         JButton b = new JButton(text);
+        FlatButtonUI.applyTo(b, Color.WHITE, TEXT_MAIN);
         b.setFont(font(Font.PLAIN, 13));
-        b.setBackground(Color.WHITE);
-        b.setForeground(TEXT_MAIN);
-        b.setOpaque(true);
-        b.setContentAreaFilled(true);
-        b.setFocusPainted(false);
-        b.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createLineBorder(BORDER, 1, true), new EmptyBorder(7, 14, 7, 14)));
+        b.setBorder(new EmptyBorder(7, 14, 7, 14));
         b.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
         return b;
     }
