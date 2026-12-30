@@ -196,6 +196,9 @@ public class SelfTestMain {
             expectThrows(IllegalArgumentException.class, () -> auth.register("teacher01", "teach123", "teach123", "重复"));
             expectThrows(IllegalArgumentException.class, () -> auth.register("teacher02", "teach123", "different", "不一致"));
             expectThrows(IllegalArgumentException.class, () -> auth.register("ab", "teach123", "teach123", "太短"));
+            // 学号格式的用户名（无论该学号是否已分配）不可注册，否则对应学生将无法登录
+            expectThrows(IllegalArgumentException.class, () -> auth.register("2026000001", "teach123", "teach123", "占用学号"));
+            expectThrows(IllegalArgumentException.class, () -> auth.register("2026999999", "teach123", "teach123", "占用未来学号"));
             String salt1 = PasswordUtil.generateSaltHex();
             String salt2 = PasswordUtil.generateSaltHex();
             check(!PasswordUtil.hashPassword("same", salt1).equals(PasswordUtil.hashPassword("same", salt2)), "不同盐哈希必须不同");

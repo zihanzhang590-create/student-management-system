@@ -73,6 +73,11 @@ public class AuthService {
         if (!name.matches("[A-Za-z0-9_]{3,20}")) {
             throw new IllegalArgumentException("用户名须为 3~20 位字母、数字或下划线");
         }
+        // 学号为至少 10 位的纯数字（见 FileStudentDao.formatId），且登录时优先匹配用户库；
+        // 若允许注册同形用户名，会导致对应（含将来分配的）学号的学生无法登录
+        if (name.matches("[0-9]{10,}")) {
+            throw new IllegalArgumentException("用户名不能为 10 位及以上纯数字，以免与学生学号冲突");
+        }
         validatePassword(password);
         if (!password.equals(confirmPassword)) {
             throw new IllegalArgumentException("两次输入的密码不一致");
